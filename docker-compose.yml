@@ -1,0 +1,28 @@
+version: "3.9"
+
+services:
+  frontend:
+    build:
+      context: ./frontend   # path to frontend project
+      dockerfile: Dockerfile
+    container_name: travel-frontend
+    ports:
+      - "8086:8080"
+    depends_on:
+      - backend
+    networks:
+      - travel-net
+
+  backend:
+    build:
+      context: ./backend   # path to backend project
+      dockerfile: Dockerfile
+    container_name: travel-backend
+    ports:
+      - "8087:8080"
+    networks:
+      - travel-net
+
+networks:
+  travel-net:
+    driver: bridge
